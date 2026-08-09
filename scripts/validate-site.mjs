@@ -51,7 +51,7 @@ export function validateSite() {
     record(() => assert(!/(TODO|example\.com|AI Image Scribe Pro\b)/i.test(html), `${label}: contains placeholder or retired product name`));
 
     const imageTags = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
-    record(() => assert(imageTags.length >= 3, `${label}: must show at least three real app screenshots`));
+    record(() => assert(imageTags.length >= 3, `${label}: must show at least three product showcase images`));
     for (const imageTag of imageTags) {
       record(() => assert(/\balt="[^"]+"/.test(imageTag), `${label}: screenshot is missing descriptive alt text`));
       record(() => assert(/\bwidth="\d+"/.test(imageTag) && /\bheight="\d+"/.test(imageTag), `${label}: screenshot is missing intrinsic dimensions`));
@@ -99,5 +99,5 @@ export function validateSite() {
 
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const result = validateSite();
-  console.log(`Validated ${result.pages} pages, ${result.requiredExternalLinks} required external links, and ${result.screenshots} real app screenshots.`);
+  console.log(`Validated ${result.pages} pages, ${result.requiredExternalLinks} required external links, and ${result.screenshots} product showcase images.`);
 }
