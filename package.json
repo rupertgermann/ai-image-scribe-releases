@@ -1,0 +1,11 @@
+{
+  "name": "ai-image-scribe-public-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "node --check scripts/validate-site.mjs && node --check scripts/site.test.mjs",
+    "lint": "node scripts/validate-site.mjs",
+    "test": "node --test scripts/site.test.mjs"
+  }
+}
